@@ -3,224 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Deepali Aneja | Generative Video and Speech-Driven Animation</title>
 <meta name="description" content="Deepali Aneja builds AI systems for generative video and speech-driven animation, from research to production.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F7F9FA;
-    --ink: #17252B;
+    --paper: #F6F8F9;
+    --card: #FFFFFF;
+    --ink: #14232A;
     --muted: #5A6A70;
-    --rule: #D8E1E4;
-    --accent: #2C5F72;
-    --accent-soft: #E3EDF1;
+    --rule: #DCE4E7;
+    --accent: #23627A;
+    --accent-2: #E0704F;
+    --art-bg: #EAF1F4;
+    --art-line: #23627A;
+    --art-soft: #9DBFCC;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #132126;
-      --ink: #E3ECEF;
-      --muted: #9BB0B7;
-      --rule: #2A3E45;
-      --accent: #84BCCF;
-      --accent-soft: #1C3139;
+      --paper: #0F1B20;
+      --card: #15252C;
+      --ink: #E4EDF0;
+      --muted: #97AEB6;
+      --rule: #25393F;
+      --accent: #86C2D6;
+      --accent-2: #F0957A;
+      --art-bg: #1A2E36;
+      --art-line: #86C2D6;
+      --art-soft: #3E6676;
       color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 400 16px/1.6 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 0; font-size: 15px; }
+  nav .mark { font: 500 13px/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  nav .links { display: flex; gap: 26px; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a:hover { color: var(--accent); }
 
-  nav { display: flex; justify-content: flex-end; gap: 28px; padding: 26px 0 0; font-size: 15px; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--accent); }
+  header.hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: center; padding: 72px 0 40px; }
+  .eyebrow { font: 500 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  .hero h1 { font: 600 clamp(46px, 7vw, 78px)/1.0 var(--serif); letter-spacing: -0.02em; margin: 0 0 22px; }
+  .statement { font: 400 clamp(19px, 2.1vw, 23px)/1.5 var(--serif); max-width: 32em; margin: 0; }
+  .hero .portrait { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--art-bg); box-shadow: 0 0 0 8px var(--card), 0 0 0 9px var(--rule); }
 
-  header.hero { padding: 72px 0 40px; }
-  .hero h1 {
-    font: 600 clamp(44px, 7vw, 76px)/1.02 var(--serif);
-    letter-spacing: -0.015em; margin: 0;
-  }
-  .wave { display: block; width: 100%; max-width: 620px; height: 60px; margin: 22px 0 26px; overflow: visible; }
-  .wave path {
-    fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round;
-    stroke-dasharray: 3000; stroke-dashoffset: 3000;
-    animation: draw 2.4s ease-out 0.2s forwards;
-  }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .wave path { animation: none; stroke-dashoffset: 0; } }
-  .statement {
-    font: 400 clamp(19px, 2.1vw, 22px)/1.55 var(--serif);
-    max-width: 36em; margin: 0;
-  }
-  .statement + .statement { margin-top: 14px; color: var(--muted); font-size: clamp(17px, 1.8vw, 19px); }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; padding: 24px 0 96px; }
-  aside { order: 2; }
-  main { order: 1; min-width: 0; }
+  section { padding-top: 72px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 22px; }
+  section h2 { font: 600 28px/1.2 var(--serif); margin: 0; }
+  .lede { color: var(--muted); margin: 0; font-size: 15px; }
 
-  section { padding-top: 40px; }
-  section > h2 {
-    font: 600 22px/1.3 var(--serif); margin: 0 0 6px;
-  }
-  .lede { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .work { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+  .work:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -14px rgba(20, 35, 42, 0.35); }
+  @media (prefers-reduced-motion: reduce) { .work, .work:hover { transition: none; transform: none; } }
+  .art { display: block; aspect-ratio: 16 / 10; background: var(--art-bg); }
+  .art svg, .art img, .art video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ln { fill: none; stroke: var(--art-line); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .soft { fill: none; stroke: var(--art-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fill { fill: var(--art-line); }
+  .fill-soft { fill: var(--art-soft); }
+  .hot { fill: var(--accent-2); }
+  .hot-ln { fill: none; stroke: var(--accent-2); stroke-width: 2.2; stroke-linecap: round; }
+  .art text, svg text { font: 500 11px var(--mono); fill: var(--muted); letter-spacing: 0.06em; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .meta { font: 500 12px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .work h3 { font: 600 20px/1.25 var(--serif); margin: 0; }
+  .work p { margin: 0; font-size: 15px; color: var(--muted); }
+  .work .impact { color: var(--ink); }
+  .work .credit { font: 400 11.5px/1.4 var(--mono); color: var(--muted); opacity: 0.8; margin-top: 4px; }
+  .work .go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; }
+
+  .also { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--rule); }
+  .also li { padding: 13px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 70px 1fr; gap: 12px; font-size: 15px; }
+  .also .when { color: var(--muted); font: 500 13px/1.6 var(--mono); }
+  .also a { font-weight: 600; text-decoration: none; }
+  .also a:hover { text-decoration: underline; }
+  .also span.d { color: var(--muted); }
 
   ol.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .row {
-    display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px;
-    padding: 16px 0; border-bottom: 1px solid var(--rule);
-  }
-  .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .when { color: var(--muted); font: 500 13px/1.6 var(--mono); padding-top: 2px; }
   .row p { margin: 2px 0 0; }
-  .title { font-weight: 600; text-decoration: none; }
-  .title:hover { text-decoration: underline; }
-  .where { color: var(--muted); font-size: 14px; margin-left: 8px; }
   .ptitle { font: 600 17px/1.4 var(--serif); color: var(--ink); text-decoration: none; }
   a.ptitle:hover { color: var(--accent); text-decoration: underline; }
   .authors { color: var(--muted); font-size: 14.5px; }
   .authors strong { color: var(--ink); font-weight: 600; }
-  .venue { font-size: 14.5px; font-style: italic; }
+  .venue { font-size: 14px; font-family: var(--mono); color: var(--accent); }
+  .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--art-bg); color: var(--accent); font: 500 11px/1.7 var(--mono); letter-spacing: 0.04em; }
 
-  .service p { margin: 0 0 10px; max-width: 40em; }
+  details.all { margin-top: 22px; }
+  details.all summary { cursor: pointer; font-weight: 500; color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center; }
+  details.all summary::-webkit-details-marker { display: none; }
+  details.all summary::before { content: "+"; font: 500 16px/1 var(--mono); }
+  details.all[open] summary::before { content: "\2212"; }
+  details.all ol { margin-top: 16px; }
 
-  aside .card { position: sticky; top: 28px; }
-  aside img {
-    width: 100%; max-width: 280px; height: auto; aspect-ratio: 1; object-fit: cover;
-    border-radius: 50%; display: block; margin-bottom: 22px;
-    background: var(--accent-soft);
+  .about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .about h3 { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .about p, .about li { margin: 0 0 8px; font-size: 15px; }
+  .about ul { list-style: none; margin: 0; padding: 0; }
+
+  footer { margin-top: 80px; border-top: 1px solid var(--rule); padding: 28px 0 56px; color: var(--muted); font-size: 15px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about { grid-template-columns: 1fr 1fr; }
   }
-  aside h3 { font: 600 15px/1.4 var(--sans); margin: 26px 0 8px; color: var(--ink); }
-  aside p { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
-  aside .role { color: var(--ink); font-weight: 500; }
-  aside ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
-  aside li { margin: 0 0 6px; }
-
-  footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; gap: 8px; }
-    aside { order: 0; }
-    aside .card { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 0 22px; align-items: start; }
-    aside img { width: 120px; grid-row: span 3; margin: 0; }
-    header.hero { padding: 40px 0 20px; }
+  @media (max-width: 760px) {
+    header.hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 28px; }
+    header.hero .portrait { width: 140px; order: -1; }
+    .grid, .also, .about { grid-template-columns: 1fr; }
+    nav .links { gap: 16px; }
   }
   @media (max-width: 520px) {
     .wrap { padding: 0 20px; }
-    aside .card { display: block; }
-    aside img { width: 112px; margin-bottom: 16px; }
     .row { grid-template-columns: 1fr; gap: 2px; }
-    .where { display: block; margin-left: 0; }
+    nav .mark { display: none; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="m-closed"><g transform="scale(1.35)"><path class="ln" d="M-16 0 Q0 3 16 0"/></g></g>
+    <g id="m-open"><g transform="scale(1.35)"><path class="ln" d="M-16 -2 Q0 -12 16 -2 Q0 14 -16 -2Z"/><path class="soft" d="M-10 1 L10 1"/></g></g>
+    <g id="m-wide"><g transform="scale(1.35)"><path class="ln" d="M-18 -3 Q0 -9 18 -3 Q0 8 -18 -3Z"/><path class="soft" d="M-12 -1 L12 -1"/></g></g>
+    <g id="m-round"><g transform="scale(1.35)"><ellipse class="ln" cx="0" cy="0" rx="8" ry="10"/></g></g>
+    <g id="m-teeth"><g transform="scale(1.35)"><path class="ln" d="M-15 -4 Q0 -10 15 -4 Q0 6 -15 -4Z"/><path class="soft" d="M-9 -4 L9 -4"/></g></g>
+  </defs>
+</svg>
 <div class="wrap">
   <nav aria-label="Sections">
-    <a href="#work">Shipped work</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
+    <span class="mark">Deepali Aneja</span>
+    <span class="links">
+      <a href="#work">Work</a>
+      <a href="#publications">Publications</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </span>
   </nav>
 
   <header class="hero">
-    <h1>Deepali Aneja</h1>
-    <svg class="wave" viewBox="0 0 600 60" role="img" aria-label="Speech waveform">
-      <path d="M0.0 30.0 L2.7 30.3 L5.5 31.0 L8.2 31.2 L10.9 31.6 L13.6 30.9 L16.4 29.7 L19.1 28.1 L21.8 27.6 L24.5 26.5 L27.3 27.7 L30.0 29.0 L32.7 31.2 L35.5 34.1 L38.2 34.1 L40.9 34.4 L43.6 33.9 L46.4 31.1 L49.1 27.6 L51.8 25.2 L54.5 22.1 L57.3 25.5 L60.0 25.8 L62.7 29.9 L65.5 32.8 L68.2 34.9 L70.9 36.3 L73.6 36.7 L76.4 32.5 L79.1 29.2 L81.8 25.4 L84.5 23.8 L87.3 22.9 L90.0 25.9 L92.7 28.4 L95.5 31.4 L98.2 35.4 L100.9 36.5 L103.6 36.0 L106.4 34.8 L109.1 31.2 L111.8 27.7 L114.5 23.7 L117.3 22.4 L120.0 24.5 L122.7 25.9 L125.5 29.7 L128.2 34.1 L130.9 37.1 L133.6 36.7 L136.4 37.9 L139.1 32.8 L141.8 29.3 L144.5 24.6 L147.3 23.6 L150.0 21.5 L152.7 24.8 L155.5 26.8 L158.2 32.3 L160.9 37.0 L163.6 41.6 L166.4 39.1 L169.1 38.0 L171.8 32.3 L174.5 25.9 L177.3 20.9 L180.0 15.7 L182.7 15.7 L185.5 22.6 L188.2 29.1 L190.9 35.1 L193.6 43.5 L196.4 45.8 L199.1 46.1 L201.8 38.3 L204.5 29.0 L207.3 21.2 L210.0 13.6 L212.7 17.3 L215.5 17.0 L218.2 25.1 L220.9 32.8 L223.6 39.4 L226.4 49.6 L229.1 44.2 L231.8 41.0 L234.5 33.7 L237.3 22.9 L240.0 18.8 L242.7 12.3 L245.5 12.7 L248.2 17.2 L250.9 28.2 L253.6 39.5 L256.4 43.5 L259.1 47.0 L261.8 44.1 L264.5 39.8 L267.3 29.0 L270.0 22.3 L272.7 17.5 L275.5 16.1 L278.2 19.1 L280.9 24.5 L283.6 32.8 L286.4 38.7 L289.1 40.4 L291.8 43.2 L294.5 39.1 L297.3 33.3 L300.0 25.1 L302.7 19.4 L305.5 17.5 L308.2 17.9 L310.9 22.1 L313.6 29.0 L316.4 35.9 L319.1 40.7 L321.8 43.1 L324.5 40.9 L327.3 35.0 L330.0 29.7 L332.7 25.4 L335.5 20.0 L338.2 21.9 L340.9 23.5 L343.6 26.6 L346.4 31.4 L349.1 36.2 L351.8 37.8 L354.5 37.8 L357.3 36.4 L360.0 32.2 L362.7 27.0 L365.5 23.6 L368.2 16.6 L370.9 18.4 L373.6 23.9 L376.4 28.7 L379.1 34.7 L381.8 39.7 L384.5 40.5 L387.3 43.7 L390.0 38.6 L392.7 29.9 L395.5 22.8 L398.2 20.0 L400.9 18.5 L403.6 19.1 L406.4 24.8 L409.1 32.4 L411.8 37.9 L414.5 40.9 L417.3 48.3 L420.0 41.4 L422.7 33.5 L425.5 25.8 L428.2 21.4 L430.9 14.7 L433.6 12.0 L436.4 18.5 L439.1 27.6 L441.8 35.1 L444.5 41.2 L447.3 42.2 L450.0 44.7 L452.7 37.7 L455.5 30.2 L458.2 23.6 L460.9 19.8 L463.6 14.8 L466.4 16.8 L469.1 23.9 L471.8 31.6 L474.5 38.4 L477.3 41.9 L480.0 39.4 L482.7 38.0 L485.5 32.8 L488.2 28.2 L490.9 24.8 L493.6 22.1 L496.4 22.7 L499.1 24.0 L501.8 28.4 L504.5 32.7 L507.3 37.1 L510.0 38.6 L512.7 37.4 L515.5 33.2 L518.2 30.2 L520.9 27.6 L523.6 25.9 L526.4 25.5 L529.1 25.5 L531.8 27.5 L534.5 30.5 L537.3 32.6 L540.0 34.2 L542.7 34.5 L545.5 32.3 L548.2 31.2 L550.9 29.0 L553.6 27.3 L556.4 26.5 L559.1 27.0 L561.8 28.3 L564.5 29.4 L567.3 30.9 L570.0 32.3 L572.7 33.0 L575.5 32.0 L578.2 31.2 L580.9 30.1 L583.6 29.1 L586.4 28.9 L589.1 28.9 L591.8 29.2 L594.5 29.6 L597.3 30.0 L600.0 30.0"/>
-    </svg>
-    <p class="statement">I build AI systems for generative video and speech-driven animation, from research to production at scale.</p>
+    <div>
+      <p class="eyebrow">Generative AI · Computer vision · Graphics</p>
+      <h1>Deepali Aneja</h1>
+      <p class="statement">I build generative AI systems for video, faces and animation, and take that research into products used by millions of people.</p>
+    </div>
+    <img class="portrait" src="photo.jpg" alt="Portrait of Deepali Aneja" width="260" height="260">
   </header>
 
-  <div class="layout">
-    <main>
-      <section id="work">
-        <h2>Shipped work</h2>
-        <p class="lede">Research I took into products used by millions of people.</p>
-        <ol class="list">
-        <li class="row">
-          <span class="when">2026</span>
-          <div>
-            <a class="title" href="https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories" rel="noopener noreferrer">Popular Music</a>
-            <span class="where">Premiere mobile</span>
-            <p>Media platform backend powering licensed music discovery.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2025</span>
-          <div>
-            <a class="title" href="https://firefly.adobe.com/upload/translate" rel="noopener noreferrer">Firefly Translate</a>
-            <span class="where">Adobe Firefly and Firefly API</span>
-            <p>Audio-driven lip sync for cross-language video dubbing; enterprise-adopted.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2025</span>
-          <div>
-            <a class="title" href="https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/use-video-as-composition-reference.html" rel="noopener noreferrer">Composition Reference</a>
-            <span class="where">Adobe Firefly Video</span>
-            <p>Structure-preserving video-to-video generation; the #1 feature at launch.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2023–24</span>
-          <div>
-            <a class="title" href="https://helpx.adobe.com/express/web/video-creation-and-editing/edit-videos/animate-characters.html" rel="noopener noreferrer">Animate from Audio</a>
-            <span class="where">Adobe Express</span>
-            <p>Language-agnostic lip sync across 9 languages, used by 4.26M people a year.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2021</span>
-          <div>
-            <a class="title" href="https://www.youtube.com/watch?v=DYjdFERJSas" rel="noopener noreferrer">Vectorize</a>
-            <span class="where">Adobe Illustrator on iPad</span>
-            <p>Data-driven sketch vectorization, used by 7.5% of monthly active users.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2021</span>
-          <div>
-            <a class="title" href="https://www.youtube.com/watch?v=3DcsLZhk2LM" rel="noopener noreferrer">Transcript-Based Lip Sync</a>
-            <span class="where">Adobe Character Animator</span>
-            <p>Phoneme-aligned lip sync that cut production time in half.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2020</span>
-          <div>
-            <a class="title" href="https://community.adobe.com/t5/character-animator-beta-discussions/feature-focus-more-accurate-lip-sync/m-p/11360921" rel="noopener noreferrer">More Accurate Lip Sync</a>
-            <span class="where">Adobe Character Animator</span>
-            <p>Redesigned LSTM lip sync, raising accuracy from 66% to 83%.</p>
-          </div>
-        </li>
-        <li class="row">
-          <span class="when">2017–18</span>
-          <div>
-            <a class="title" href="https://youtu.be/7GKCw4f1UrI?t=492" rel="noopener noreferrer">Data-Driven Lip Sync</a>
-            <span class="where">Character Animator and Animate</span>
-            <p>The original data-driven lip sync model.</p>
-          </div>
-        </li>
-        </ol>
-      </section>
 
-      <section id="publications">
-        <h2>Publications</h2>
-        <p class="lede">My name in bold; students I mentored in italics. Full list on <a href="https://scholar.google.com/citations?user=9aC9QcEAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a>.</p>
-        <ol class="list">
+  <section id="work">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p class="lede">Research I took from paper to product.</p>
+    </div>
+    <div class="grid">
+
+      <article class="work">
+        <a class="art" href="https://www.adobe.com/products/firefly/features/translate-video.html" rel="noopener noreferrer" aria-label="Firefly Translate">
+          <img src="media/firefly-translate.jpg" alt="Firefly Translate keeping a speaker's voice and lip sync across languages" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2025 · Adobe Firefly and API</span>
+          <h3>Firefly Translate</h3>
+          <p class="impact">Audio-driven lip sync for cross-language video dubbing, adopted by enterprise customers.</p>
+          <span class="credit">Image: Adobe</span>
+          <a class="go" href="https://www.adobe.com/products/firefly/features/translate-video.html" rel="noopener noreferrer">Product page</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="art" href="https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/use-video-as-composition-reference.html" rel="noopener noreferrer" aria-label="Composition Reference">
+          <img src="media/composition-reference.jpg" alt="Firefly Composition panel with a reference video and the generated stylized video" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2025 · Adobe Firefly Video</span>
+          <h3>Composition Reference</h3>
+          <p class="impact">Structure-preserving video-to-video generation; the number one feature at launch.</p>
+          <span class="credit">Image: Adobe</span>
+          <a class="go" href="https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/use-video-as-composition-reference.html" rel="noopener noreferrer">How it works</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="art" href="https://helpx.adobe.com/express/web/video-creation-and-editing/edit-videos/animate-characters.html" rel="noopener noreferrer" aria-label="Animate from Audio">
+          <img src="media/animate-from-audio.jpg" alt="Adobe Express character animated from an audio track" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2023 to 2024 · Adobe Express</span>
+          <h3>Animate from Audio</h3>
+          <p class="impact">Language-agnostic lip sync across 9 languages, used by 4.26M people a year.</p>
+          <span class="credit">Image: Adobe</span>
+          <a class="go" href="https://helpx.adobe.com/express/web/video-creation-and-editing/edit-videos/animate-characters.html" rel="noopener noreferrer">Try it in Express</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="art" href="https://www.youtube.com/watch?v=3DcsLZhk2LM" rel="noopener noreferrer" aria-label="Character Animator lip sync">
+          <img src="media/character-animator-lip-sync.jpg" alt="Character Animator viseme menu used for transcript-based lip sync" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2017 to 2021 · Character Animator</span>
+          <h3>Lip sync in Character Animator</h3>
+          <p class="impact">Data-driven, then LSTM (66% to 83% accuracy), then transcript-based lip sync that halved production time. Part of the Emmy-winning product.</p>
+          <span class="credit">Image: Adobe</span>
+          <a class="go" href="https://www.youtube.com/watch?v=ihaFH9olFcA" rel="noopener noreferrer">Emmy segment</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="art" href="https://arxiv.org/abs/2507.17029" rel="noopener noreferrer" aria-label="StreamME">
+          <img src="media/streamme.jpg" alt="StreamME results: faces improving during live-stream training and real-time animation" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">SIGGRAPH 2025 · Research</span>
+          <h3>StreamME</h3>
+          <p class="impact">Live-streaming 3D Gaussian avatars that learn on the fly, with a student I mentored.</p>
+          <span class="credit">Image: Song et al., SIGGRAPH 2025</span>
+          <a class="go" href="https://arxiv.org/abs/2507.17029" rel="noopener noreferrer">Paper</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="art" href="https://arxiv.org/abs/1909.08766" rel="noopener noreferrer" aria-label="Open Embodied Avatar">
+          <img src="media/embodied-avatar.jpg" alt="3D head mesh with facial rig control points for lip sync and expressions" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">ICMI 2019 · Microsoft Research</span>
+          <h3>Open Embodied Avatar</h3>
+          <p class="impact">A high-fidelity, open-source 3D avatar with lip sync, head gestures and facial expressions, controllable from Python for conversational agents.</p>
+          <span class="credit">Image: Aneja et al., ICMI 2019</span>
+          <span class="go"><a href="https://arxiv.org/abs/1909.08766" rel="noopener noreferrer">Paper</a> · <a href="https://github.com/danmcduff/AvatarSim" rel="noopener noreferrer">Code</a></span>
+        </div>
+      </article>
+      <article class="work">
+        <a class="art" href="https://grail.cs.washington.edu/projects/deepexpr/" rel="noopener noreferrer" aria-label="Stylized Character Expressions">
+          <img src="media/stylized-expressions.jpg" alt="A human facial expression transferred to six stylized 3D characters" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">ACCV 2016 and WACV 2018 · Ph.D. research</span>
+          <h3>Stylized Character Expressions</h3>
+          <p class="impact">Transfers human facial expressions to stylized characters with perceptual deep learning; introduced the FERG dataset.</p>
+          <span class="credit">Image: Aneja et al., ACCV 2016</span>
+          <a class="go" href="https://grail.cs.washington.edu/projects/deepexpr/" rel="noopener noreferrer">Project page</a>
+        </div>
+      </article>
+      <article class="work">
+        <a class="art" href="https://blog.adobe.com/en/publish/2021/10/26/illustrator-updates-max-2021-announcements" rel="noopener noreferrer" aria-label="Sketch vectorization">
+          <img src="media/sketch-vectorization.jpg" alt="Vectorize in Illustrator on iPad turning a pencil sketch into vector lettering" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2021 to 2024 · Illustrator and SIGGRAPH</span>
+          <h3>Sketch vectorization</h3>
+          <p class="impact">Shipped as Vectorize in Illustrator on iPad (used by 7.5% of monthly active users), then advanced in a SIGGRAPH 2024 paper.</p>
+          <span class="credit">Image: Adobe</span>
+          <span class="go"><a href="https://cragl.cs.gmu.edu/sketchvector/" rel="noopener noreferrer">Paper</a> · <a href="https://blog.adobe.com/en/publish/2021/10/26/illustrator-updates-max-2021-announcements" rel="noopener noreferrer">Illustrator announcement</a></span>
+        </div>
+      </article>
+      <article class="work">
+        <a class="art" href="https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories" rel="noopener noreferrer" aria-label="Popular Music">
+          <img src="media/popular-music.jpg" alt="Adobe partnership with Universal Music Group and Warner Music Group" width="960" height="600" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="meta">2026 · Premiere mobile</span>
+          <h3>Popular Music</h3>
+          <p class="impact">Media platform backend powering discovery of licensed tracks from UMG and WMG in Premiere mobile.</p>
+          <span class="credit">Image: Adobe</span>
+          <a class="go" href="https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories" rel="noopener noreferrer">Launch post</a>
+        </div>
+      </article>
+
+    </div>
+
+    <ul class="also" aria-label="More shipped work">
+      <li><span class="when">2021</span><span><a href="https://www.youtube.com/watch?v=3DcsLZhk2LM" rel="noopener noreferrer">Transcript-Based Lip Sync</a> <span class="d">· Character Animator</span></span></li>
+      <li><span class="when">2020</span><span><a href="https://community.adobe.com/t5/character-animator-beta-discussions/feature-focus-more-accurate-lip-sync/m-p/11360921" rel="noopener noreferrer">More Accurate Lip Sync</a> <span class="d">· Character Animator</span></span></li>
+      <li><span class="when">2017 to 18</span><span><a href="https://youtu.be/7GKCw4f1UrI?t=492" rel="noopener noreferrer">Data-Driven Lip Sync</a> <span class="d">· Character Animator and Animate</span></span></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <div class="sec-head">
+      <h2>Selected publications</h2>
+      <p class="lede">My name in bold; students I mentored in italics. <a href="https://scholar.google.com/citations?user=9aC9QcEAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a></p>
+    </div>
+    <ol class="list">
+      <li class="row"><span class="when">2026</span><div>
+        <span class="ptitle">Do Speech Emphasis Models Generalize across Languages and Emotions?</span>
+        <p class="authors"><em>Megan Wei</em>, <strong>Deepali Aneja</strong>, Jiaqi Su, Yunyun Wang, Haonan Chen, and Zeyu Jin</p>
+        <p class="venue">Interspeech 2026</p></div></li>
+      <li class="row"><span class="when">2025</span><div>
+        <a class="ptitle" href="https://arxiv.org/abs/2507.17029" rel="noopener noreferrer">StreamME: Simplify 3D Gaussian Avatar within Live Stream</a>
+        <p class="authors"><em>Luchuan Song</em>, Yang Zhou, Zhan Xu, Yi Zhou, <strong>Deepali Aneja</strong>, and Chenliang Xu</p>
+        <p class="venue">SIGGRAPH 2025</p></div></li>
+      <li class="row"><span class="when">2024</span><div>
+        <span class="ptitle">Deep Sketch Vectorization via Implicit Surface Extraction</span>
+        <p class="authors"><em>Chuan Yan</em>, Yong Li, <strong>Deepali Aneja</strong>, Matthew Fisher, Edgar Simo-Serra, and Yotam Gingold</p>
+        <p class="venue">SIGGRAPH 2024</p></div></li>
+      <li class="row"><span class="when">2022</span><div>
+        <a class="ptitle" href="https://arxiv.org/abs/2207.11524" rel="noopener noreferrer">Audio-Driven Neural Gesture Reenactment with Video Motion Graphs</a>
+        <p class="authors"><em>Yang Zhou</em>, Jimei Yang, Dingzeyu Li, Jun Saito, <strong>Deepali Aneja</strong>, and Evangelos Kalogerakis</p>
+        <p class="venue">CVPR 2022</p></div></li>
+      <li class="row"><span class="when">2021</span><div>
+        <span class="ptitle">Understanding Conversational and Expressive Style in a Multimodal Embodied Conversational Agent</span>
+        <p class="authors"><strong>Deepali Aneja</strong>, Rens Hoegen, Daniel McDuff, and Mary Czerwinski</p>
+        <p class="venue">CHI 2021</p></div></li>
+      <li class="row"><span class="when">2019</span><div>
+        <a class="ptitle" href="https://arxiv.org/abs/1909.08766" rel="noopener noreferrer">A High-Fidelity Open Embodied Avatar with Lip Syncing and Expression Capabilities</a>
+        <p class="authors"><strong>Deepali Aneja</strong>, Daniel McDuff, and Shital Shah</p>
+        <p class="venue">ICMI 2019</p></div></li>
+      <li class="row"><span class="when">2019</span><div>
+        <a class="ptitle" href="https://arxiv.org/abs/1904.02760" rel="noopener noreferrer">An End-to-End Conversational Style Matching Agent</a><span class="tag">Best Paper Nominee</span>
+        <p class="authors">Rens Hoegen, <strong>Deepali Aneja</strong>, Daniel McDuff, and Mary Czerwinski</p>
+        <p class="venue">IVA 2019</p></div></li>
+      <li class="row"><span class="when">2018</span><div>
+        <span class="ptitle">Learning to Generate 3D Stylized Character Expressions from Humans</span>
+        <p class="authors"><strong>Deepali Aneja</strong>, Bindita Chaudhuri, Alex Colburn, Gary Faigin, Linda G. Shapiro, and Barbara Mones</p>
+        <p class="venue">WACV 2018</p></div></li>
+    </ol>
+    <details class="all">
+      <summary>All publications</summary>
+      <ol class="list">
         <li class="row">
           <span class="when">2026</span>
           <div>
@@ -389,49 +510,44 @@
             <p class="venue">CBMS</p>
           </div>
         </li>
-        </ol>
-      </section>
 
-      <section class="service">
-        <h2>Service and mentoring</h2>
-        <p>Director and Chair of ACM WiGRAPH (2025–2027), and founder of the WiGRAPH Rising Stars Workshop, which I organized from 2022 to 2025.</p>
-        <p>Mentored 8 research interns since 2019, with work published at SIGGRAPH, CVPR, IUI, and CHI.</p>
-        <p>Reviewer and program committee member for SIGGRAPH, CHI, UIST, CSCW, IUI, TEI, IEEE VR, and EMBC.</p>
-      </section>
-    </main>
+      </ol>
+    </details>
+  </section>
 
-    <aside>
-      <div class="card">
-        <img src="photo.jpg" alt="Portrait of Deepali Aneja" width="280" height="280">
-        <div>
-          <p class="role">Senior Applied Scientist, Adobe</p>
-        </div>
-        <div>
-          <h3>Education</h3>
-          <p>Ph.D., University of Washington</p>
-          <p>M.Tech., University of Delhi (NSIT)</p>
-          <p>B.Tech., GGSIP University</p>
-        </div>
-        <div>
-          <h3>Profiles</h3>
-          <ul>
-            <li><a href="https://scholar.google.com/citations?user=9aC9QcEAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a></li>
-            <li><a href="https://dblp.org/pid/165/9425.html" rel="noopener noreferrer">DBLP</a></li>
-            <li><a href="https://www.linkedin.com/in/deepalianeja/" rel="noopener noreferrer">LinkedIn</a></li>
-          </ul>
-          <h3>Honors</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=ihaFH9olFcA" rel="noopener noreferrer">Technology &amp; Engineering Emmy</a> for Character Animator, 2020</li>
-            <li>Adobe MAX Sneaks, 2020 and 2021</li>
-            <li>15 patents, 10 granted</li>
-          </ul>
-        </div>
+  <section id="about">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <h3>Now</h3>
+        <p>Senior Applied Scientist at Adobe, Seattle.</p>
+        <h3 style="margin-top:22px">Education</h3>
+        <ul>
+          <li>Ph.D., University of Washington</li>
+          <li>M.Tech., University of Delhi (NSIT)</li>
+          <li>B.Tech., GGSIP University</li>
+        </ul>
       </div>
-    </aside>
-  </div>
+      <div>
+        <h3>Honors</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=ihaFH9olFcA" rel="noopener noreferrer">Technology and Engineering Emmy</a> for Character Animator, 2020</li>
+          <li>Adobe MAX Sneaks, 2020 and 2021</li>
+          <li>15 patents, 10 granted</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Service and mentoring</h3>
+        <p>Director and Chair of <a href="https://www.wigraph.org/" rel="noopener noreferrer">ACM WiGRAPH</a> (2025 to 2027); founded the WiGRAPH Rising Stars Workshop (2022 to 2025).</p>
+        <p>Mentored 8 research interns, with work at SIGGRAPH, CVPR, IUI and CHI.</p>
+        <p>Reviewer for SIGGRAPH, CHI, UIST, CSCW, IUI, IEEE VR and others.</p>
+      </div>
+    </div>
+  </section>
 
   <footer id="contact">
-    <p>Reach me at <a href="mailto:deepalianeja@gmail.com">deepalianeja@gmail.com</a>. Based in Seattle.</p>
+    <span>Reach me at <a href="mailto:deepalianeja@gmail.com">deepalianeja@gmail.com</a> · Based in Seattle</span>
+    <span><a href="https://scholar.google.com/citations?user=9aC9QcEAAAAJ&amp;hl=en" rel="noopener noreferrer">Scholar</a> · <a href="https://dblp.org/pid/165/9425.html" rel="noopener noreferrer">DBLP</a> · <a href="https://www.linkedin.com/in/deepalianeja/" rel="noopener noreferrer">LinkedIn</a></span>
   </footer>
 </div>
 </body>
