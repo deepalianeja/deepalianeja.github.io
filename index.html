@@ -116,6 +116,9 @@
   details.all ol { margin-top: 16px; }
 
   .about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .about-top { padding-top: 8px; }
+  .about-top .about { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0 14px; }
+  .service-text p { margin: 0 0 8px; font-size: 15px; max-width: 46em; }
   .about h3 { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
   .about p, .about li { margin: 0 0 8px; font-size: 15px; }
   .about ul { list-style: none; margin: 0; padding: 0; }
@@ -156,6 +159,7 @@
       <a href="#work">Work</a>
       <a href="#publications">Publications</a>
       <a href="#about">About</a>
+      <a href="#service">Service</a>
       <a href="#contact">Contact</a>
     </span>
   </nav>
@@ -168,6 +172,31 @@
     </div>
     <img class="portrait" src="photo.jpg" alt="Portrait of Deepali Aneja" width="260" height="260">
   </header>
+
+  <section id="about" class="about-top">
+    <div class="about">
+      <div>
+        <h3>Now</h3>
+        <p>Senior Applied Scientist at Adobe, Seattle.</p>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li>Ph.D., University of Washington</li>
+          <li>M.Tech., University of Delhi (NSIT)</li>
+          <li>B.Tech., GGSIP University</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Honors</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=ihaFH9olFcA" rel="noopener noreferrer">Technology and Engineering Emmy</a> for Character Animator, 2020</li>
+          <li>Adobe MAX Sneaks, 2020 and 2021</li>
+          <li>15 patents, 10 granted</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
 
   <section id="work">
@@ -450,33 +479,12 @@
     </details>
   </section>
 
-  <section id="about">
-    <div class="sec-head"><h2>About</h2></div>
-    <div class="about">
-      <div>
-        <h3>Now</h3>
-        <p>Senior Applied Scientist at Adobe, Seattle.</p>
-        <h3 style="margin-top:22px">Education</h3>
-        <ul>
-          <li>Ph.D., University of Washington</li>
-          <li>M.Tech., University of Delhi (NSIT)</li>
-          <li>B.Tech., GGSIP University</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Honors</h3>
-        <ul>
-          <li><a href="https://www.youtube.com/watch?v=ihaFH9olFcA" rel="noopener noreferrer">Technology and Engineering Emmy</a> for Character Animator, 2020</li>
-          <li>Adobe MAX Sneaks, 2020 and 2021</li>
-          <li>15 patents, 10 granted</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Service and mentoring</h3>
-        <p>Director and Chair of <a href="https://www.wigraph.org/" rel="noopener noreferrer">ACM WiGRAPH</a> (2025 to 2027); founded the WiGRAPH Rising Stars Workshop (2022 to 2025).</p>
-        <p>Mentored 8 research interns, with work at SIGGRAPH, CVPR, IUI and CHI.</p>
-        <p>Reviewer for SIGGRAPH, CVPR, CHI, UIST, CSCW, IUI, IEEE VR and others.</p>
-      </div>
+  <section id="service">
+    <div class="sec-head"><h2>Service and mentoring</h2></div>
+    <div class="service-text">
+      <p>Director and Chair of <a href="https://www.wigraph.org/" rel="noopener noreferrer">ACM WiGRAPH</a> (2025 to 2027); founded the WiGRAPH Rising Stars Workshop (2022 to 2025).</p>
+      <p>Mentored 8 research interns, with work at SIGGRAPH, CVPR, IUI and CHI.</p>
+      <p>Reviewer for SIGGRAPH, CVPR, CHI, UIST, CSCW, IUI, IEEE VR and others.</p>
     </div>
   </section>
 
